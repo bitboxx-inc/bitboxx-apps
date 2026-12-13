@@ -43,6 +43,7 @@ install_deps
 run_build
 test -f "$OUTPUT_DIR/$ENTRY_FILE" || { echo "build output missing: $OUTPUT_DIR/$ENTRY_FILE" >&2; exit 1; }
 rm -f "$OUTPUT_DIR/CNAME"   # GitHub Pages only
+./scripts/verify-build.sh  # 全アプリのページと 404.html があるか
 echo "build ok: $OUTPUT_DIR ($(find "$OUTPUT_DIR" -type f | wc -l | tr -d ' ') files)"
 $build_only && exit 0
 

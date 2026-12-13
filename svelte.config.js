@@ -12,7 +12,7 @@ const config = {
 			// these options are set automatically — see below
 			pages: 'build',
 			assets: 'build',
-			fallback: undefined,
+			fallback: '404.html', // 存在しないパスに 404 を返す（Cloudflare Pages は 404.html が無いと index.html を 200 で返す）
 			precompress: false,
 			strict: true
 		})

@@ -29,4 +29,10 @@ export const apps = [
 	}
 ];
 
-export const findApp = (id: string) => apps.find(app => app.id === id || app.path === id);
+export type App = (typeof apps)[number];
+
+/** 公開済みの URL の末尾。path があれば path、無ければ App Store の ID。変えない。 */
+export const appSlug = (app: { id: string; path?: string }) => app.path ?? app.id;
+
+/** 公開済みの URL の末尾で引く。path を持つアプリを ID で引いても見つからない（公開していない URL を増やさない）。 */
+export const findApp = (slug: string) => apps.find((app) => appSlug(app) === slug);
