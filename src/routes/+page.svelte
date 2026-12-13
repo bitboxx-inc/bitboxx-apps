@@ -1,110 +1,95 @@
 <script lang="ts">
 	import { apps, appSlug } from '$lib/apps';
 	import { base } from '$app/paths';
+	import OrbitMap from '$lib/components/OrbitMap.svelte';
 
-	const appList = [...apps].sort((a, b) => a.id.localeCompare(b.id));
-
-	function appHref(app: { id: string; path?: string }) {
-		return `${base}/${appSlug(app)}`;
-	}
-
-	function ageChipClass(age: string) {
-		if (age === 'R18') return 'bg-sakura/10 text-sakura border-sakura/30';
-		if (age === 'R13') return 'bg-sun/15 text-ink border-sun/40';
-		return 'bg-mint/20 text-ink border-mint/40';
-	}
+	// 公開の順（古いものから）。目次の左の列は公開日で、通し番号は振らない。
+	const appList = [...apps].sort((a, b) => a.released.localeCompare(b.released));
 </script>
 
 <svelte:head>
-	<title>リリース済みのアプリ | bitboxx Apps</title>
-	<meta name="description" content="株式会社bitboxx がリリースしているアプリの一覧。共通の利用規約とプライバシーポリシーもこちらから。" />
+	<title>bitboxx Apps — アプリの紹介とサポートの窓口</title>
+	<meta
+		name="description"
+		content="株式会社bitboxx が App Store で配信しているアプリの紹介と、サポートの窓口。利用規約とプライバシーポリシーもこちら。"
+	/>
 </svelte:head>
 
-<section class="relative pt-8 pb-16 md:pt-12 md:pb-20 paper-grain">
-	<div class="max-w-[1400px] mx-auto px-6 md:px-10">
-		<p class="font-mincho text-sm tracking-[0.2em] text-ink/55">リリース済みのアプリ</p>
-
-		<h1 class="mt-8 md:mt-10 font-display leading-[0.92] tracking-hyper">
-			<span class="block text-[12vw] md:text-[8vw] lg:text-[7rem] italic">
-				<span class="underline-handwritten">bitboxx</span>
-			</span>
-			<span class="block text-[12vw] md:text-[8vw] lg:text-[7rem] pl-[4vw] md:pl-[8vw]">
-				Apps<span class="text-sakura">.</span>
-			</span>
-		</h1>
-
-		<div class="mt-12 md:mt-16 grid md:grid-cols-12 gap-6 md:gap-12 items-end">
-			<p class="md:col-span-7 font-mincho text-[16px] md:text-[19px] leading-[2.1] text-ink/80 max-w-2xl">
-				bitboxx が制作したアプリの紹介ページです。<br class="hidden md:block" />
-				各アプリの詳細と、共通の利用規約・プライバシーポリシーをまとめています。
-			</p>
-			<p class="md:col-span-5 md:text-right font-mono text-[12px] tracking-[0.28em] text-ink/55">
-				CURRENTLY <span class="text-ink text-base align-middle">{apps.length.toString().padStart(2, '0')}</span> RELEASED
-			</p>
-		</div>
-	</div>
+<section class="max-w-[1280px] mx-auto px-5 md:px-9 pt-16 md:pt-24">
+	<p class="sec-label">アプリと窓口</p>
+	<h1 class="mt-7 md:mt-9 max-w-3xl jp-heading font-light text-[26px] md:text-[38px] leading-[1.6] tracking-[0.02em]">
+		bitboxx が配信しているアプリの、紹介とサポートの窓口です。
+	</h1>
+	<p class="mt-5 md:mt-6 max-w-2xl text-[14px] md:text-[15px] leading-[2.1] text-ink/65 text-pretty">
+		使い方の質問や不具合の連絡は、それぞれのアプリのページから受け付けています。
+	</p>
 </section>
 
-<section class="relative pb-24 md:pb-28 paper-grain">
-	<div class="max-w-[1400px] mx-auto px-6 md:px-10">
-		<ul class="border-t border-ink/15">
-			{#each appList as app}
-				<li>
-					<a
-						href={appHref(app)}
-						class="group relative grid md:grid-cols-12 gap-3 md:gap-10 py-10 md:py-12 border-b border-ink/15 transition-colors hover:bg-cream-100/60"
+<!-- 軌道図: デスクトップはラベル付きのリンク、モバイルは図だけ（目次が同じ役を持つ） -->
+<section class="max-w-[1280px] mx-auto px-5 md:px-9 mt-10 md:mt-6" aria-label="アプリの軌道図">
+	<div class="hidden md:block pb-14">
+		<OrbitMap apps={appList} />
+	</div>
+	<svg viewBox="0 0 360 120" class="md:hidden w-full h-auto" aria-hidden="true" fill="none">
+		<ellipse cx="180" cy="56" rx="168" ry="40" class="stroke-ink/25" />
+		<ellipse cx="180" cy="56" rx="92" ry="20" class="stroke-ink/10" />
+		<rect x="170" y="44" width="20" height="20" class="fill-cream-50 stroke-ink/70" />
+		<text x="180" y="59" text-anchor="middle" font-size="10" font-weight="700" class="fill-ink" font-family="'Space Grotesk', sans-serif">!?</text>
+		{#each appList as _, i}
+			{@const n = appList.length}
+			{@const t = ((n === 1 ? 90 : 158 - (i * 136) / (n - 1)) * Math.PI) / 180}
+			<circle cx={180 + 168 * Math.cos(t)} cy={56 + 40 * Math.sin(t)} r="4.5" class="fill-cream-50 stroke-ink" />
+			<circle cx={180 + 168 * Math.cos(t)} cy={56 + 40 * Math.sin(t)} r="1.3" class="fill-ink" />
+		{/each}
+	</svg>
+</section>
+
+<!-- 目次 -->
+<section class="max-w-[1280px] mx-auto px-5 md:px-9 mt-12 md:mt-4" aria-labelledby="toc">
+	<div class="flex items-end justify-between gap-6">
+		<h2 id="toc" class="sec-label is-quiet">目次</h2>
+		<p class="font-mincho text-[12px] md:text-[13px] text-ink/50">公開日<span class="mx-3 text-ink/30">／</span>アプリ<span class="mx-3 text-ink/30">／</span>ひとこと</p>
+	</div>
+	<ol class="mt-6 md:mt-8">
+		{#each appList as app}
+			<li>
+				<a
+					href="{base}/{appSlug(app)}"
+					class="group grid grid-cols-1 md:grid-cols-12 gap-y-3 md:gap-x-10 py-8 md:py-11 border-t border-ink/15"
+				>
+					<p class="md:col-span-2 font-mono text-[11px] tracking-[0.12em] text-ink/50 md:pt-2.5">
+						<time datetime={app.released.replaceAll('.', '-')}>{app.released}</time>
+					</p>
+					<div class="md:col-span-5">
+						<h3
+							class="jp-heading text-[22px] md:text-[28px] leading-[1.45] tracking-[0.03em] underline decoration-transparent underline-offset-[0.3em] decoration-1 transition-colors group-hover:decoration-ink/60"
+						>
+							{app.name}
+						</h3>
+						<p class="mt-2 font-mono text-[11px] text-ink/50">
+							{app.category}<span class="mx-2 text-ink/25">·</span>{app.minOs}<span class="mx-2 text-ink/25">·</span>{app.price}
+						</p>
+					</div>
+					<p
+						class="md:col-span-5 md:pl-7 md:border-l md:border-ink/15 font-display italic text-[16px] md:text-[19px] leading-[1.75] text-ink/85 text-pretty"
 					>
-						<div class="md:col-span-7 md:col-start-1">
-							<h2 class="font-display text-[28px] md:text-[34px] leading-[1.1] tracking-hyper text-ink group-hover:text-sakura transition-colors">
-								{app.name}
-							</h2>
-							<div class="mt-4 flex flex-wrap items-center gap-2">
-								<span class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-mono text-[10px] tracking-[0.18em] ${ageChipClass(app.targetAge)}`}>
-									対象年齢 {app.targetAge}
-								</span>
-								<span class="inline-flex items-center px-2.5 py-1 rounded-full border border-ink/15 font-mincho text-[11px] text-ink/70">
-									{app.collectingData}
-								</span>
-							</div>
-						</div>
+						{app.description}
+					</p>
+				</a>
+			</li>
+		{/each}
+	</ol>
+</section>
 
-						<div class="md:col-span-5 flex flex-col justify-between gap-6 md:items-end md:text-right">
-							<p class="font-mincho text-[14px] md:text-[15px] leading-[2] text-ink/75 max-w-md">
-								{#if app.description}
-									{app.description}
-								{:else}
-									<span class="text-ink/40">説明文は準備中。</span>
-								{/if}
-							</p>
-							<span class="inline-flex items-center gap-2 font-mincho text-[13px] text-ink/85 group-hover:text-sakura transition-colors">
-								詳細を見る
-								<svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-									<path d="M5 12h14M13 5l7 7-7 7" />
-								</svg>
-							</span>
-						</div>
-					</a>
-				</li>
-			{/each}
-		</ul>
-
-		<div class="mt-16 md:mt-20 grid md:grid-cols-12 gap-6 md:gap-10 items-start">
-			<p class="md:col-span-3 font-mincho text-sm tracking-[0.2em] text-ink/55">利用にあたって</p>
-			<div class="md:col-span-9 font-mincho text-[14px] md:text-[15px] leading-[2] text-ink/80 max-w-3xl">
-				<p>
-					いずれのアプリも、ダウンロードと使用をもって
-					<a href="{base}/terms-of-service" class="underline underline-offset-4 decoration-ink/30 hover:text-sakura transition-colors">利用規約</a>
-					および
-					<a href="{base}/privacy-policy" class="underline underline-offset-4 decoration-ink/30 hover:text-sakura transition-colors">プライバシーポリシー</a>
-					に同意したものとみなします。アプリ個別の対象年齢・データ収集方針は、各アプリのページに記載しています。
-				</p>
-				<p class="mt-4 text-ink/60">
-					お問い合わせ：
-					<a href="mailto:support-apps@bitboxx.co.jp" class="underline underline-offset-4 decoration-ink/30 hover:text-sakura transition-colors">
-						support-apps@bitboxx.co.jp
-					</a>
-				</p>
-			</div>
-		</div>
+<section class="max-w-[1280px] mx-auto px-5 md:px-9 mt-6 pb-20 md:pb-28">
+	<div class="grid grid-cols-1 md:grid-cols-12 gap-y-5 md:gap-x-10 pt-10 md:pt-12 border-t border-ink/15">
+		<h2 class="md:col-span-2 sec-label is-quiet !text-[9px]">利用にあたって</h2>
+		<p class="md:col-span-7 md:col-start-3 text-[14px] md:text-[15px] leading-[2.1] text-ink/70 text-pretty">
+			どのアプリも、ダウンロードと使用をもって
+			<a href="{base}/terms-of-service" class="text-link text-ink">利用規約</a>
+			と
+			<a href="{base}/privacy-policy" class="text-link text-ink">プライバシーポリシー</a>
+			に同意したものとみなします。対象年齢とデータの収集は、アプリごとにそれぞれのページで申告しています。
+		</p>
 	</div>
 </section>
