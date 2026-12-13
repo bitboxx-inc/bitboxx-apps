@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { apps } from '$lib/apps';
+	import { apps, appSlug } from '$lib/apps';
 	import { base } from '$app/paths';
 
 	const appList = [...apps].sort((a, b) => a.id.localeCompare(b.id));
 
 	function appHref(app: { id: string; path?: string }) {
-		return `${base}/${app.path ?? app.id}`;
+		return `${base}/${appSlug(app)}`;
 	}
 
 	function ageChipClass(age: string) {
