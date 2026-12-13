@@ -30,3 +30,30 @@ describe('apps データ', () => {
 		expect(findApp('no-such-app')).toBeUndefined();
 	});
 });
+
+describe('アプリごとの説明', () => {
+	it('説明・要約・できることが空でなく、ほかのアプリと同じ文を使っていない', () => {
+		for (const a of apps) {
+			expect(a.description.length).toBeGreaterThan(10);
+			expect(a.summary.length).toBeGreaterThan(40);
+			expect(a.features.length).toBeGreaterThanOrEqual(2);
+		}
+		const texts = apps.flatMap((a) => [a.description, a.summary, ...a.features.map((f) => f.body)]);
+		expect(new Set(texts).size).toBe(texts.length);
+	});
+
+	it('申告（対象年齢・データの収集）が埋まっている', () => {
+		for (const a of apps) {
+			expect(['ALL', 'R13', 'R18']).toContain(a.targetAge);
+			expect(a.collectingData.length).toBeGreaterThan(0);
+		}
+	});
+
+	it('アイコンとスクリーンショットのファイルがある', () => {
+		const files = new Set(Object.keys(import.meta.glob('/static/app/**/*')));
+		for (const a of apps) {
+			expect(files).toContain(`/static${a.icon}`);
+			for (const img of a.images) expect(files).toContain(`/static${img.src}`);
+		}
+	});
+});

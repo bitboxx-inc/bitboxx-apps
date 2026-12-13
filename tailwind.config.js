@@ -1,36 +1,20 @@
 /** @type {import('tailwindcss').Config} */
+// 配色は bitboxx 公式ページ（bitboxx-hp/docs/brand-colors.md、2026-12-13 BH03）と同じ 4 色だけ。
+// 灰はインクの透明度で作る（例: text-ink/65）。sakura は一点の強調とリンクのホバーだけで、面を塗らない。
 export default {
 	content: ['./src/**/*.{html,js,svelte,ts}'],
 	theme: {
 		extend: {
 			colors: {
-				primary: {
-					DEFAULT: '#D62649'
-				},
 				cream: {
 					50: '#FFFFFF',
-					100: '#F6F6F4',
-					200: '#ECEBE7',
-					300: '#D9D8D2'
+					100: '#F6F6F4'
 				},
 				ink: {
-					DEFAULT: '#111014',
-					700: '#2A272F',
-					500: '#4B4752'
+					DEFAULT: 'rgb(var(--ink-rgb) / <alpha-value>)'
 				},
 				sakura: {
-					DEFAULT: '#FF2630',
-					soft: '#FF6B72'
-				},
-				sora: {
-					DEFAULT: '#7AA2FF',
-					deep: '#3D4AFF'
-				},
-				mint: {
-					DEFAULT: '#9DE8C3'
-				},
-				sun: {
-					DEFAULT: '#FFD166'
+					DEFAULT: '#FF2630'
 				}
 			},
 			fontFamily: {
@@ -44,24 +28,13 @@ export default {
 					'system-ui',
 					'sans-serif'
 				],
-				display: [
-					'"Fraunces"',
-					'ui-serif',
-					'Georgia',
-					'"Hiragino Mincho ProN"',
-					'"Noto Serif JP"',
-					'serif'
-				],
-				mincho: [
-					'"Noto Serif JP"',
-					'"Hiragino Mincho ProN"',
-					'ui-serif',
-					'serif'
-				],
 				mono: ['"JetBrains Mono"', 'ui-monospace', 'Menlo', 'monospace']
 			},
 			letterSpacing: {
-				hyper: '-0.04em'
+				tightest: '-0.045em'
+			},
+			maxWidth: {
+				site: '1200px'
 			}
 		}
 	},
