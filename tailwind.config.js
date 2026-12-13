@@ -28,10 +28,14 @@ export default {
 					'system-ui',
 					'sans-serif'
 				],
+				// 公式ページ（bitboxx-hp）と同じ組: 本文と見出しは明朝、ラベルは Michroma、数字は mono、強調の一文は斜体
+				mincho: ['"Noto Serif JP"', '"Hiragino Mincho ProN"', 'ui-serif', 'serif'],
+				display: ['"Fraunces"', 'ui-serif', 'Georgia', '"Hiragino Mincho ProN"', '"Noto Serif JP"', 'serif'],
+				techno: ['Michroma', '"Space Grotesk"', '"Noto Sans JP"', 'system-ui', 'sans-serif'],
 				mono: ['"JetBrains Mono"', 'ui-monospace', 'Menlo', 'monospace']
 			},
 			letterSpacing: {
-				tightest: '-0.045em'
+				label: '0.34em'
 			},
 			maxWidth: {
 				site: '1200px'

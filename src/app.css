@@ -2,9 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * bitboxx 公式ページ（bitboxx-hp）の姉妹サイトとしての文法。
+ * 色は brand-colors.md の 4 色だけ。sakura は 1 ページに 1 か所（照準・句点・節ラベルの短い線）。
+ * ラベル（.sec-label / .panel-en）は bitboxx-hp/src/routes/+page.svelte から写した。
+ */
 @layer base {
 	:root {
-		/* ブランドカラー（bitboxx-hp/docs/brand-colors.md） */
 		--cream: #ffffff;
 		--cream-soft: #f6f6f4;
 		--ink: #111014;
@@ -13,27 +17,17 @@
 	}
 
 	html {
-		scroll-behavior: smooth;
 		-webkit-text-size-adjust: 100%;
 	}
 
 	body {
 		background: #ffffff;
 		color: var(--ink);
-		font-family:
-			'Space Grotesk',
-			-apple-system,
-			BlinkMacSystemFont,
-			'Helvetica Neue',
-			'Noto Sans JP',
-			'Hiragino Kaku Gothic ProN',
-			system-ui,
-			sans-serif;
+		font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', ui-serif, serif;
 		font-feature-settings: 'palt';
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
 		text-rendering: optimizeLegibility;
-		/* 日本語を文節で折り返す（対応ブラウザのみ。非対応でも通常の折り返しになるだけ） */
 		word-break: auto-phrase;
 	}
 
@@ -43,13 +37,103 @@
 	}
 
 	:focus-visible {
-		outline: 2px solid var(--ink);
-		outline-offset: 3px;
+		outline: 1px solid rgba(255, 38, 48, 0.6);
+		outline-offset: 5px;
+	}
+}
+
+@layer components {
+	/* 節ラベル: sakura の短い線 → Michroma の字間の広い文字（公式の .sec-label） */
+	.sec-label {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.85rem;
+		font-family: 'Michroma', 'Space Grotesk', 'Noto Sans JP', sans-serif;
+		font-size: 10px;
+		letter-spacing: 0.34em;
+		line-height: 1.6;
+		color: rgb(var(--ink-rgb) / 0.6);
+	}
+	.sec-label::before {
+		content: '';
+		flex: none;
+		width: 34px;
+		height: 1px;
+		background: linear-gradient(90deg, rgba(255, 38, 48, 0.7), rgba(255, 38, 48, 0));
+	}
+	/* sakura を使わない版（同じページで 2 か所目以降） */
+	.sec-label.is-quiet::before {
+		background: linear-gradient(90deg, rgb(var(--ink-rgb) / 0.35), rgb(var(--ink-rgb) / 0));
+	}
+
+	/* パネルの頭の欧文ラベル（公式の .panel-en） */
+	.panel-en {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		font-family: 'Michroma', 'Space Grotesk', sans-serif;
+		font-size: 10px;
+		letter-spacing: 0.34em;
+		color: rgb(var(--ink-rgb) / 0.45);
+		white-space: nowrap;
+	}
+	.panel-en::before {
+		content: '◢';
+		color: rgb(var(--ink-rgb) / 0.35);
+		font-size: 8px;
+	}
+
+	/* 文字のリンク（ボタンにしない） */
+	.text-link {
+		text-decoration: underline;
+		text-decoration-color: rgb(var(--ink-rgb) / 0.3);
+		text-underline-offset: 0.35em;
+		text-decoration-thickness: 1px;
+		transition: color 0.2s ease, text-decoration-color 0.2s ease;
+	}
+	.text-link:hover {
+		color: var(--sakura);
+		text-decoration-color: var(--sakura);
+	}
+
+	/* 照準の四隅（公式の焦点レティクル）。親に .reticle-host を付け、ホバー・フォーカスで出す */
+	.reticle {
+		position: absolute;
+		inset: -10px;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 0.25s ease, inset 0.25s ease;
+		background:
+			linear-gradient(var(--sakura), var(--sakura)) top left / 10px 1px no-repeat,
+			linear-gradient(var(--sakura), var(--sakura)) top left / 1px 10px no-repeat,
+			linear-gradient(var(--sakura), var(--sakura)) top right / 10px 1px no-repeat,
+			linear-gradient(var(--sakura), var(--sakura)) top right / 1px 10px no-repeat,
+			linear-gradient(var(--sakura), var(--sakura)) bottom left / 10px 1px no-repeat,
+			linear-gradient(var(--sakura), var(--sakura)) bottom left / 1px 10px no-repeat,
+			linear-gradient(var(--sakura), var(--sakura)) bottom right / 10px 1px no-repeat,
+			linear-gradient(var(--sakura), var(--sakura)) bottom right / 1px 10px no-repeat;
+	}
+	.reticle-host:hover .reticle,
+	.reticle-host:focus-visible .reticle {
+		opacity: 1;
+		inset: -6px;
+	}
+
+	/* 図版（スクリーンショット）: 小さく静かに。マウスのある端末では灰色にし、触れたときだけ色を戻す */
+	.quiet-figure img {
+		transition: filter 0.3s ease;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.quiet-figure img {
+			filter: grayscale(1) contrast(0.92);
+		}
+		.quiet-figure:hover img {
+			filter: none;
+		}
 	}
 }
 
 @layer utilities {
-	/* 日本語の見出しを文節で折り返す（1 文字だけ次の行に落ちないように） */
 	.jp-heading {
 		word-break: auto-phrase;
 		text-wrap: balance;
@@ -57,22 +141,6 @@
 	}
 	.text-pretty {
 		text-wrap: pretty;
-	}
-
-	/* スクリーンショットの横スクロール */
-	.scroll-strip {
-		scrollbar-width: thin;
-		scrollbar-color: rgb(var(--ink-rgb) / 0.2) transparent;
-		scroll-snap-type: x proximity;
-		-webkit-overflow-scrolling: touch;
-	}
-	.scroll-strip > * {
-		scroll-snap-align: start;
-	}
-
-	/* App Store のアイコンと同じ角丸（連続曲線の近似） */
-	.app-icon {
-		border-radius: 22.37%;
 	}
 }
 
@@ -83,6 +151,5 @@
 		animation-duration: 0.001ms !important;
 		transition-duration: 0.001ms !important;
 		animation-iteration-count: 1 !important;
-		scroll-behavior: auto !important;
 	}
 }

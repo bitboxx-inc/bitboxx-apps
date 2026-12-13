@@ -32,14 +32,18 @@ describe('apps データ', () => {
 });
 
 describe('アプリごとの説明', () => {
-	it('説明・要約・できることが空でなく、ほかのアプリと同じ文を使っていない', () => {
+	it('説明・要約・本文が空でなく、ほかのアプリと同じ文を使っていない', () => {
 		for (const a of apps) {
 			expect(a.description.length).toBeGreaterThan(10);
 			expect(a.summary.length).toBeGreaterThan(40);
-			expect(a.features.length).toBeGreaterThanOrEqual(2);
+			expect(a.story.length).toBeGreaterThanOrEqual(2);
 		}
-		const texts = apps.flatMap((a) => [a.description, a.summary, ...a.features.map((f) => f.body)]);
+		const texts = apps.flatMap((a) => [a.description, a.summary, ...a.story]);
 		expect(new Set(texts).size).toBe(texts.length);
+	});
+
+	it('公開日が YYYY.MM.DD で入っている', () => {
+		for (const a of apps) expect(a.released).toMatch(/^\d{4}\.\d{2}\.\d{2}$/);
 	});
 
 	it('申告（対象年齢・データの収集）が埋まっている', () => {

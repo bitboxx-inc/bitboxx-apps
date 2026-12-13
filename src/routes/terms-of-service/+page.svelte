@@ -12,10 +12,10 @@
 	<meta name="description" content="株式会社bitboxx が提供するアプリ・サービスの利用規約。" />
 </svelte:head>
 
-<LegalHeader title="利用規約" updated="2025.01.29" scope="bitboxx が提供するすべてのアプリ・サービス" />
+<LegalHeader title="利用規約" updated="2025.01.29" scope="bitboxx が提供するすべてのアプリ・サービス" en="TERMS OF SERVICE" />
 
-<div class="max-w-site mx-auto px-5 md:px-10 pb-20 md:pb-28">
-	<article class="border-t border-ink">
+<div class="max-w-[1280px] mx-auto px-5 md:px-9 pb-20 md:pb-28">
+	<article class="border-t border-ink/15">
 		<LegalSection heading="前文">
 			<p>
 				本利用規約（以下「本規約」）は、bitboxx（以下「当社」）が提供するアプリおよび関連サービス（以下「本サービス」）の利用条件を定めるものです。本サービスを利用することにより、利用者（以下「ユーザー」）は本規約に同意したものとみなされます。
@@ -59,7 +59,7 @@
 		<LegalSection number="第06条" heading="個人情報の取り扱い">
 			<p>
 				当社は、ユーザーの個人情報を適切に管理し、当社の
-				<a href="{base}/privacy-policy" class="underline underline-offset-4 decoration-ink/30 hover:text-sakura hover:decoration-sakura transition-colors">プライバシーポリシー</a>
+				<a href="{base}/privacy-policy" class="text-link">プライバシーポリシー</a>
 				に基づいて取り扱います。
 			</p>
 		</LegalSection>
